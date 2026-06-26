@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard – ADMEXO Lead Manager</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f0e17; color: #fff; padding: 32px 24px; }
+    h1 { font-size: 1.8rem; margin-bottom: 4px; }
+    .sub { color: #a0a0b0; margin-bottom: 32px; font-size: 0.9rem; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .stat { background: #1a1a2e; border-radius: 12px; padding: 24px 20px; text-align: center; border: 1px solid #2e2e4a; }
+    .stat .num { font-size: 2.2rem; font-weight: 700; color: #818cf8; }
+    .stat .label { font-size: 0.8rem; color: #a0a0b0; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+    .stat.green .num { color: #34d399; }
+    .stat.orange .num { color: #fb923c; }
+    .stat.pink .num { color: #f472b6; }
+    .stat.blue .num { color: #60a5fa; }
+    h2 { font-size: 1.2rem; margin-bottom: 16px; color: #e2e8f0; }
+    table { width: 100%; border-collapse: collapse; background: #1a1a2e; border-radius: 12px; overflow: hidden; }
+    th { background: #12122a; padding: 12px 16px; text-align: left; font-size: 0.78rem; color: #a0a0b0; text-transform: uppercase; letter-spacing: 0.05em; }
+    td { padding: 12px 16px; font-size: 0.88rem; border-top: 1px solid #2e2e4a; color: #cbd5e1; }
+    tr:hover td { background: #1e1e38; }
+    .badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+    .badge.high { background: #dc262620; color: #f87171; }
+    .badge.medium { background: #d9770620; color: #fb923c; }
+    .badge.low { background: #15803d20; color: #4ade80; }
+    .nav { display: flex; gap: 12px; margin-bottom: 28px; }
+    .nav a { color: #818cf8; text-decoration: none; font-size: 0.9rem; padding: 6px 14px; border: 1px solid #818cf8; border-radius: 6px; }
+    .nav a:hover { background: #818cf820; }
+    .refresh { float: right; font-size: 0.8rem; color: #a0a0b0; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <a href="/">← Back to Form</a>
+    <a href="/dashboard" onclick="location.reload()">↻ Refresh</a>
+  </div>
+
+  <h1>📊 Analytics Dashboard</h1>
+  <p class="sub">Real-time lead management & email tracking</p>
+
+  <div class="stats">
+    <div class="stat blue">
+      <div class="num">{{ total_leads }}</div>
+      <div class="label">Total Leads</div>
+    </div>
+    <div class="stat">
+      <div class="num">{{ total_sent }}</div>
+      <div class="label">Emails Sent</div>
+    </div>
+    <div class="stat green">
+      <div class="num">{{ total_opened }}</div>
+      <div class="label">Emails Opened</div>
+    </div>
+    <div class="stat orange">
+      <div class="num">{{ open_rate }}%</div>
+      <div class="label">Open Rate</div>
+    </div>
+    <div class="stat pink">
+      <div class="num">{{ total_clicked }}</div>
+      <div class="label">Links Clicked</div>
+    </div>
+    <div class="stat">
+      <div class="num">{{ click_rate }}%</div>
+      <div class="label">Click Rate</div>
+    </div>
+  </div>
+
+  <h2>Recent Leads</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Company</th>
+        <th>Requirement</th>
+        <th>Category</th>
+        <th>Priority</th>
+        <th>Submitted</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for lead in leads %}
+      <tr>
+        <td>{{ lead.name }}</td>
+        <td>{{ lead.email }}</td>
+        <td>{{ lead.phone }}</td>
+        <td>{{ lead.company or "—" }}</td>
+        <td>{{ lead.requirement[:40] }}{% if lead.requirement|length > 40 %}...{% endif %}</td>
+        <td>{{ lead.get("category", "—") }}</td>
+        <td>
+          {% if lead.get("priority") == "High" %}
+            <span class="badge high">High</span>
+          {% elif lead.get("priority") == "Medium" %}
+            <span class="badge medium">Medium</span>
+          {% elif lead.get("priority") == "Low" %}
+            <span class="badge low">Low</span>
+          {% else %}
+            —
+          {% endif %}
+        </td>
+        <td>{{ lead.submitted_at[:10] }}</td>
+      </tr>
+      {% else %}
+      <tr><td colspan="8" style="text-align:center;color:#a0a0b0;padding:32px;">No leads yet. Submit the form to see data here.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>

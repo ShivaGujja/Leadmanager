@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact Us – ADMEXO</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', sans-serif; background: #0f0e17; color: #fff; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .card { background: #1a1a2e; border-radius: 16px; padding: 40px; width: 100%; max-width: 480px; box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+    h1 { font-size: 1.8rem; margin-bottom: 6px; color: #fff; }
+    p.sub { color: #a0a0b0; margin-bottom: 28px; font-size: 0.95rem; }
+    label { display: block; font-size: 0.85rem; color: #a0a0b0; margin-bottom: 6px; margin-top: 16px; }
+    input, textarea { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid #2e2e4a; background: #12122a; color: #fff; font-size: 0.95rem; outline: none; transition: border 0.2s; }
+    input:focus, textarea:focus { border-color: #4F46E5; }
+    textarea { resize: vertical; min-height: 90px; }
+    button { margin-top: 24px; width: 100%; padding: 14px; background: #4F46E5; color: #fff; border: none; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    button:hover { background: #4338ca; }
+    .success { display: none; text-align: center; padding: 20px; }
+    .success h2 { color: #34d399; margin-bottom: 8px; }
+    .success p { color: #a0a0b0; }
+    .tag { display: inline-block; background: #4F46E520; color: #818cf8; padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="tag">AI-Powered Lead System</span>
+    <h1>Get In Touch</h1>
+    <p class="sub">Tell us what you need and we'll get back to you right away.</p>
+
+    <div id="formSection">
+      <label>Full Name *</label>
+      <input id="name" type="text" placeholder="Rahul Sharma" required />
+
+      <label>Email Address *</label>
+      <input id="email" type="email" placeholder="rahul@gmail.com" required />
+
+      <label>Phone Number *</label>
+      <input id="phone" type="tel" placeholder="9876543210" required />
+
+      <label>Company Name (optional)</label>
+      <input id="company" type="text" placeholder="ABC Pvt Ltd" />
+
+      <label>Requirement / Message *</label>
+      <textarea id="requirement" placeholder="I need AI automation for my business..."></textarea>
+
+      <button onclick="submitForm()">Submit →</button>
+    </div>
+
+    <div class="success" id="successSection">
+      <h2>✓ Submitted Successfully!</h2>
+      <p>We've received your details and sent a confirmation email.<br/>Our team will reach out shortly.</p>
+    </div>
+  </div>
+
+  <script>
+    async function submitForm() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const company = document.getElementById('company').value.trim();
+      const requirement = document.getElementById('requirement').value.trim();
+
+      if (!name || !email || !phone || !requirement) {
+        alert('Please fill in all required fields.');
+        return;
+      }
+
+      const res = await fetch('/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, phone, company, requirement })
+      });
+
+      if (res.ok) {
+        document.getElementById('formSection').style.display = 'none';
+        document.getElementById('successSection').style.display = 'block';
+      } else {
+        alert('Something went wrong. Please try again.');
+      }
+    }
+  </script>
+</body>
+</html>
