@@ -10,13 +10,16 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 import os
 import uuid
+from pathlib import Path
 from dotenv import load_dotenv
 
 load_dotenv()
 
+BASE_DIR = Path(__file__).resolve().parent
+
 app = FastAPI()
-app.mount("/static", StaticFiles(directory="static"), name="static")
-templates = Jinja2Templates(directory="templates")
+app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
+templates = Jinja2Templates(directory=BASE_DIR / "templates")
 
 # MongoDB
 client = MongoClient(os.getenv("MONGODB_URI"))
